@@ -14,7 +14,8 @@ const getProfile = async () => {
       return;
     }
 
-    loadingText.innerText = "در حال جستجو...";
+    loadingText.innerText = "Searching...";
+
     userCard.innerHTML = "";
     errorText.innerText = "";
 
@@ -43,19 +44,18 @@ const getProfile = async () => {
         </div>
       </div>
     `;
-
   } catch (error) {
     if (error.message === "User Not Found") {
-      errorText.innerText = "کاربر پیدا نشد";
+      errorText.innerText = "User not found";
     } else {
-      errorText.innerText = "مشکلی پیش اومد";
+      errorText.innerText = "A problem occurred";
     }
   } finally {
     loadingText.innerText = "";
   }
 };
 
-btn.addEventListener("click",getProfile);
+btn.addEventListener("click", getProfile);
 searchInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     getProfile();
